@@ -47,6 +47,7 @@ def cv(wid):
   lines.append(person)
   for e in events:lines.append(f"- {e['contribution_type']}: {e['note']} [{e['verification_state']}]")
   lines.append('')
+PLACEHOLDER
 @app.get('/api/works/<wid>')
 def api_work(wid):
  data=store.get_work(wid); return (jsonify(data),200) if data else (jsonify(error='not found'),404)
