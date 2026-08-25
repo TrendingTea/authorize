@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AuthorIZE™ — Provenance-first publishing</title>
+  <style>
+    :root{--ink:#1f2328;--muted:#656d76;--line:#d0d7de;--soft:#f6f8fa;--accent:#0969da}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:white}
+    header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.95);position:sticky;top:0;z-index:2}
+    .bar,.wrap{max-width:1180px;margin:auto;padding:0 24px}
+    .bar{height:64px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:22px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted)}
+    .hero{padding:68px 0 42px}.eyebrow{font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+    h1{font-size:clamp(48px,8vw,88px);line-height:.95;margin:12px 0 18px;letter-spacing:-.04em}
+    .lead{font-size:22px;color:var(--muted);max-width:830px}
+    .meaning{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.meaning span{background:var(--soft);border-radius:999px;padding:9px 14px}
+    .workspace{display:grid;grid-template-columns:1.55fr .8fr;gap:20px;margin:26px 0 60px}
+    .panel{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
+    .panel h2{font-size:18px;margin:0}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+    textarea{width:100%;min-height:420px;border:0;resize:vertical;padding:24px;font:18px/1.65 Georgia,serif;outline:none}
+    .tools{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+    button{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:650}
+    button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+    .side{padding:18px}.tree,.history,.checklist{font-size:14px}.event{padding:10px 0;border-bottom:1px solid #eee}.event:last-child{border:0}
+    .tag{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--soft);padding:2px 6px;border-radius:5px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:24px 0 60px}
+    .card{border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin-top:0}
+    .notice{background:#fff8c5;border:1px solid #d4a72c;border-radius:12px;padding:14px 16px;margin:26px 0}
+    .cv{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+    footer{padding:40px 0 70px;color:var(--muted);font-size:13px}
+    @media(max-width:850px){.workspace{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">AuthorIZE™</div><div class="pill">Public MVP · MetaKnews LLC</div></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Modern authorship has a contribution graph.</div>
+    <h1>AuthorIZE.</h1>
+    <p class="lead">A calm manuscript workspace with prompt-level attribution, human-readable version history, agentic editorial assistance, publishing preparation, and contributor career evidence.</p>
+    <div class="meaning">
+      <span><b>I</b> · Identity</span><span><b>Z</b> · Zero-loss</span><span><b>E</b> · Evidence</span>
+      <span><b>AuthorIZED</b> · release state built on the AuthorIZE database</span>
+    </div>
+    <div class="notice"><b>Candidate brand:</b> trademark clearance is pending. AuthorIZE is independent and not affiliated with or endorsed by Google or other distribution platforms.</div>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <div class="panel-head"><h2>The Attribution Layer · Manuscript</h2><span id="version">v0.1</span></div>
+      <textarea id="manuscript">Modern authorship is no longer a flat byline.
+
+A finished work can contain original writing, edits, research, prompts, software contributions, reviews, design decisions, and artificial-intelligence-assisted transformations.
+
+AuthorIZE proposes a simple principle: preserve contribution history without forcing authors to become source-control engineers.</textarea>
+      <div class="tools">
+        <button class="primary" onclick="saveRevision()">Save revision</button>
+        <button onclick="addAC('prompt')">+ [AC] Prompt</button>
+        <button onclick="addAC('edit')">+ [AC] Edit</button>
+        <button onclick="agent('critic')">Agent critic</button>
+        <button onclick="agent('proofreader')">Proofreader</button>
+        <button onclick="agent('coauthor')">Co-author</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-head"><h2>Contribution tree</h2><span class="tag">[AC]</span></div>
+        <div class="side tree" id="tree"></div>
+      </div>
+      <br>
+      <div class="panel">
+        <div class="panel-head"><h2>Release readiness</h2></div>
+        <div class="side checklist" id="checklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <h2>One creation-to-publication system</h2>
+  <div class="grid">
+    <div class="card"><h3>Write</h3><p>Document-first manuscript experience instead of repository-first complexity.</p></div>
+    <div class="card"><h3>Trace</h3><p>Record prompts, edits, reviews, software-agent actions, revisions, attestations, and approvals.</p></div>
+    <div class="card"><h3>Improve</h3><p>Use disclosed co-author, critic, grammar, and proofreading assistance while preserving human approval.</p></div>
+    <div class="card"><h3>Publish</h3><p>Prepare metadata, identifiers, electronic editions, print editions, proofs, and distributor-ready packages.</p></div>
+    <div class="card"><h3>Credit</h3><p>Generate a contribution tree instead of erasing the people and tools between draft and release.</p></div>
+    <div class="card"><h3>Career</h3><p>Export contribution evidence into a portfolio or curriculum vitae without overstating legal ownership.</p></div>
+  </div>
+
+  <h2>Contributor CV preview</h2>
+  <div id="cv" class="cv"></div>
+</main>
+<footer class="wrap">Copyright © 2026 MetaKnews LLC. All rights reserved. AuthorIZE™ / AuthorIZED™ candidate marks. ™ does not mean federally registered.</footer>
+
+<script>
+let revisions = 1;
+let events = [
+ {who:"Andrew", type:"concept", evidence:"system-recorded", note:"Created initial product/book thesis"},
+ {who:"AuthorIZE Agent", type:"assistive-agent", evidence:"disclosed", note:"MVP demonstration actor"}
+];
+
+const checklist = [
+ ["Manuscript exists", true],["Contribution history", true],["Human approval", false],
+ ["Proofread", false],["Metadata", false],["Identifier", false],["Production proof", false],["Release approval", false]
+];
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  document.getElementById("tree").innerHTML = events.map((e,i)=>
+    `<div class="event"><b>${i===0?"WORK":"↳"} ${esc(e.who)}</b><br><span class="tag">[AC:${esc(e.type)}]</span> ${esc(e.note)}<br><small>${esc(e.evidence)}</small></div>`
+  ).join("");
+  document.getElementById("checklist").innerHTML = checklist.map(x=>`<div class="event">${x[1]?"✓":"○"} ${x[0]}</div>`).join("");
+  let human = events.filter(e=>e.who==="Andrew");
+  document.getElementById("cv").textContent =
+`AUTHORIZE CONTRIBUTION RECORD
+Contributor: Andrew
+Work: The Attribution Layer
+Current manuscript revision: v0.${revisions}
+Recorded contributions: ${human.length}
+Evidence classes: system-recorded / self-asserted / attested / verified
+Note: contribution evidence is not an automatic copyright determination.`;
+}
+function saveRevision(){
+  revisions++;
+  document.getElementById("version").textContent=`v0.${revisions}`;
+  events.push({who:"Andrew",type:"revision",evidence:"system-recorded",note:`Saved manuscript revision v0.${revisions}`});
+  render();
+}
+function addAC(type){
+  let note = prompt(`Describe this ${type} contribution:`, type==="prompt"?"Authored instruction influencing the manuscript":"Revised manuscript language");
+  if(!note) return;
+  events.push({who:"Andrew",type,evidence:"self-asserted + system-recorded",note});
+  render();
+}
+function agent(role){
+  const notes={
+    critic:"Critic suggests clarifying where provenance ends and legal ownership begins.",
+    proofreader:"Proofreader flags grammar/style candidates; no manuscript text changed automatically.",
+    coauthor:"Co-author proposes a section explaining why prompt provenance belongs in publishing history."
+  };
+  events.push({who:"AuthorIZE Agent",type:role,evidence:"software-agent · disclosed",note:notes[role]});
+  render();
+}
+render();
+</script>
+</body>
+</html>
